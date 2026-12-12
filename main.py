@@ -493,13 +493,19 @@ async def cmd_cancel(m: Message) -> None:
 @dp.message(Command("track"))
 async def cmd_track(m: Message, command: CommandObject) -> None:
     q = (command.args or "").strip()
-    await handle_search(m, q[:100]) if q else await m.answer("Напишите так: /track название")
+    if q:
+        await handle_search(m, q[:100])
+    else:
+        await m.answer("Напишите так: /track название")
 
 
 @dp.message(Command("artist"))
 async def cmd_artist(m: Message, command: CommandObject) -> None:
     q = (command.args or "").strip()
-    await handle_artist_search(m, q[:100]) if q else await m.answer("Напишите так: /artist имя")
+    if q:
+        await handle_artist_search(m, q[:100])
+    else:
+        await m.answer("Напишите так: /artist имя")
 
 
 @dp.message(Command("fav"))
