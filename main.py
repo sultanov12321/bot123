@@ -1,3 +1,11 @@
+import subprocess
+import sys
+
+try:
+    import yt_dlp
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "yt-dlp"])
+    import yt_dlp
 import asyncio
 import logging
 import os
